@@ -233,41 +233,6 @@ class Survey:
             weights = self.weights
         return statistics.density(variable, weights, groups, data)
 
-    def var(self, variable=None, weights=None, ddof=0):
-        """Calculate the population variance of `variable` given `weights`.
-
-        Parameters
-        ----------
-        data : pd.DataFrame, optional
-            pd.DataFrame that contains all variables needed.
-        variable : 1d-array or pd.Series or pd.DataFrame
-            Variable on which the quasivariation is estimated
-        weights : 1d-array or pd.Series or pd.DataFrame
-            Weights of the `variable`.
-
-
-        Returns
-        -------
-        variance : 1d-array or pd.Series or float
-            Estimation of quasivariance of `variable`
-
-        References
-        ---------
-        Moment (mathematics). (2017, May 6). In Wikipedia, The Free
-        Encyclopedia.
-        Retrieved 14:40, May 15, 2017, from
-        https://en.wikipedia.org/w/index.php?title=Moment_(mathematics)&oldid=
-        778996402
-
-        Notes
-        -----
-        If stratificated sample must pass with groupby each strata.
-        """
-        data = self.df
-        if weights is None:
-            weights = self.weights
-        return statistics.var(variable, weights, data, ddof)
-
     def coef_variation(self, variable=None, weights=None):
         """Calculate the coefficient of variation of a `variable` given weights.
         The coefficient of variation is the square root of the variance of the
@@ -580,47 +545,6 @@ class Survey:
         if weights is None:
             weights = self.weights
         return inequality.kakwani(tax, income_pre_tax, weights, data)
-
-    def reynolds_smolensky(
-        self, income_pre_tax=None, income_post_tax=None, weights=None
-    ):
-        """The Reynolds-Smolensky (1977) index of the redistributive effect of
-        taxes, which can also be interpreted as an index of progressivity
-        (Lambert 1985), is defined as:
-
-        L = Gx - Gy
-          = [2/x]cov[x,F(x)] - [2/ybar] cov [y, F(y)].
-
-        Parameters
-        ----------
-        data : pandas.DataFrame
-            This variable is a DataFrame that contains all data required in it's
-            columns.
-        income_pre_tax : array-like or str
-            This variable represent tax payment of person, if pass array-like
-            then data must be None, else you pass str-name column in `data`.
-        income_post_tax : array-like or str
-            This variable represent income of person, if pass array-like
-            then data must be None, else you pass str-name column in `data`.
-        weights : array-like or str
-            This variable represent weights of each person, if pass array-like
-            then data must be None, else you pass str-name column in `data`.
-
-        Returns
-        -------
-        reynolds_smolensky : float
-
-        References
-        ----------
-        Jenkins, S. (1988). Calculating income distribution indices from
-        micro-data. National Tax Journal. http://doi.org/10.2307/41788716
-        """
-        data = self.df
-        if weights is None:
-            weights = self.weights
-        return inequality.reynolds_smolensky(
-            income_pre_tax, income_post_tax, weights, data
-        )
 
     def theil(self, income=None, weights=None):
         """The Theil index is a statistic primarily used to measure economic
