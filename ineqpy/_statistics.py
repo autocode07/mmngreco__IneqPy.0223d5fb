@@ -88,19 +88,6 @@ def percentile(variable, weights, percentile=50, interpolation="lower"):
         cum_weights, (percentile / 100.0) * cum_weights[-1]
     )
 
-    if interpolation is "midpoint":
-        res = np.interp(
-            lower_percentile_idx + 0.5,
-            np.arange(len(variable)),
-            variable[sorted_idx],
-        )
-    elif interpolation is "lower":
-        res = variable[sorted_idx[lower_percentile_idx]]
-    elif interpolation is "higher":
-        res = variable[sorted_idx[lower_percentile_idx + 1]]
-    else:
-        raise NotImplementedError
-
     return res
 
 
