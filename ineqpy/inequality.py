@@ -278,12 +278,14 @@ def kakwani(tax, income_pre_tax, weights=None, data=None):
     Jenkins, S. (1988). Calculating income distribution indices from micro-data.
     National Tax Journal. http://doi.org/10.2307/41788716
     """
-    # main calc
-    c_t = concentration(data=data, income=tax, weights=weights, sort=True)
-    g_y = concentration(
-        data=data, income=income_pre_tax, weights=weights, sort=True
-    )
-    return c_t - g_y
+    # Calculate concentration index for taxes C(t)
+    c_t = concentration(income=tax, weights=weights, data=data)
+    
+    # Calculate Gini index for pre-tax income G(x)
+    g_x = gini(income=income_pre_tax, weights=weights, data=data)
+    
+    # Kakwani index is the difference
+    return c_t - g_x
 
 
 def reynolds_smolensky(
