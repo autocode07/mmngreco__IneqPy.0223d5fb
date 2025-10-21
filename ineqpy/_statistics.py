@@ -85,7 +85,7 @@ def percentile(variable, weights, percentile=50, interpolation="lower"):
     sorted_idx = np.argsort(variable)
     cum_weights = np.cumsum(weights[sorted_idx])
     lower_percentile_idx = np.searchsorted(
-        cum_weights, (percentile / 100.0) * cum_weights[-1]
+        cum_weights, (percentile * 100.0) / cum_weights[-1]
     )
 
     if interpolation is "midpoint":
